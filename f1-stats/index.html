@@ -408,7 +408,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 <footer>
   <div class="wrap">
     <div class="legal">
-      <p style="margin:0"><strong id="footnote">Figures correct after the 2026 Qatar Grand Prix (29 November 2026).</strong> Career tallies count World Championship Grands Prix only, not Sprints.</p>
+      <p style="margin:0"><strong id="footnote">Figures correct after the 2026 Abu Dhabi Grand Prix (6 December 2026).</strong> Career tallies count World Championship Grands Prix only, not Sprints.</p>
       <p style="margin:0"><strong>Disclaimer.</strong> F1 Record Watch is an unofficial fan site and is not associated in any way with the Formula 1 companies or the FIA. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V. Team names and colours belong to their respective owners and are used here only to identify them. Figures are compiled from public race results and may contain errors. The likelihood ratings are opinion, not predictions or betting advice. <span id="refreshed"></span> For official information, visit <a href="https://www.formula1.com/" target="_blank" rel="noopener">formula1.com</a>.</p>
       <p style="margin:0"><strong>Data.</strong> Race results, standings and calendar data courtesy of <a href="https://github.com/jolpica/jolpica-f1" target="_blank" rel="noopener">Jolpica-F1</a>, the free and open F1 data API.</p>
     </div>
@@ -422,8 +422,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
    from these four blocks: META, RECORDS, LADDER, RACES.
    ============================================================ */
 const META = {
-  asOf: "Updated after Round 22 · Qatar · 29 Nov 2026",
-  refreshedUTC: "2026-12-03T08:41:00Z",   // when results and standings were last checked against the data source
+  asOf: "Updated after Round 23 · Abu Dhabi · 6 Dec 2026",
+  refreshedUTC: "2026-12-07T08:42:00Z",   // when results and standings were last checked against the data source
   round: "Round 23 of 23",
   circuit: "Yas Marina Circuit · 58 laps",
   raceName: "Abu Dhabi Grand Prix",
@@ -437,27 +437,27 @@ const META = {
   ladderNote: "The biggest single-season points hauls in F1 history, all scored under today's 25-point system. Antonelli sits on 427 with 25 points left. Qatar took him past Hamilton's 413 and Norris's 423, so he is now fourth. Eleven more points in Abu Dhabi would make 2026 the third-highest scoring season ever.",
   ladderNextRung: "Next rung: 11 points passes Verstappen's 437",
   fallenTitle: "Fallen in the last fortnight",
-  fallenNote: "Records and milestones already ticked off in Las Vegas and Qatar.",
-  standingsNote: "After the Qatar Grand Prix, round 22 of 23.",
-  footnote: "Figures correct after the 2026 Qatar Grand Prix (29 November 2026).",
+  fallenNote: "Records and milestones ticked off in Qatar and the Abu Dhabi finale.",
+  standingsNote: "After the Abu Dhabi Grand Prix, round 23 of 23.",
+  footnote: "Figures correct after the 2026 Abu Dhabi Grand Prix (6 December 2026).",
 
   /* ---- END OF SEASON ----
      Set seasonOver to true after the final race. The page then switches to
      the off-season screen: champions banner, countdown to next season,
      2027 records only, run-in hidden. Anyone can preview it now by adding
      #season-over to the end of the page address. */
-  seasonOver: false,
+  seasonOver: true,
   final: {
     year: 2026,
     headline: "Chequered flag on |2026",
-    lede: "The 2026 season is over. Kimi Antonelli is the youngest world champion in history and Mercedes are constructors' champions for the ninth time. The record book now resets its sights on 2027: here is what could fall next year.",
+    lede: "The 2026 season is over. Kimi Antonelli is the youngest world champion in history, with 442 points and ten wins, and Mercedes are constructors' champions for the ninth time. Verstappen signed off with a record sixth Abu Dhabi win. Here is what could fall in 2027.",
     driver: "Kimi Antonelli", driverTeam: "mercedes", driverLine: "Mercedes · youngest champion ever, aged 20",
     constructor: "Mercedes", constructorTeam: "mercedes", constructorLine: "Ninth constructors' title, level with Williams",
-    championPts: null,     // final points total once known
-    championWins: null,    // final win total once known
-    ladderNote: "Where Antonelli's title-winning season ranks among the biggest points hauls in F1 history, all scored under today's 25-point system.",
+    championPts: 442,     // final points total once known
+    championWins: 10,    // final win total once known
+    ladderNote: "Where Antonelli's title-winning season ranks among the biggest points hauls in F1 history, all scored under today's 25-point system. His 442 points are the third-highest total ever, behind only Verstappen's 2023 and 2022 seasons.",
     fallenTitle: "How 2026 signed off",
-    fallenNote: "The records and milestones that fell in the final races of the season.",
+    fallenNote: "The records and milestones that fell in Qatar and the Abu Dhabi finale.",
     standingsNote: "Final 2026 standings."
   },
   nextSeason: {
@@ -478,77 +478,18 @@ const TEAMS = {
 
 /* scope: weekend | season | future     odds: certain | likely | inplay | long */
 const RECORDS = [
-  {scope:"weekend",code:"ANT",who:"Kimi Antonelli",teams:["mercedes"],title:"Third-best season ever",now:427,tgt:438,unit:"points",odds:"likely",
-   need:"11 points in Abu Dhabi (fourth or better)",
-   why:"Would pass Verstappen's 437 from 2024. Qatar already took him past Norris's 423 and Hamilton's 413. See the ladder below."},
-  {scope:"weekend",code:"ANT",who:"Kimi Antonelli",teams:["mercedes"],title:"Eleven wins, a Mercedes best",now:10,tgt:11,unit:"wins",odds:"inplay",
-   need:"Win in Abu Dhabi",
-   why:"Hamilton won 11 races in a season four times with Mercedes, the team's best. An 11th win would match it."},
-  {scope:"weekend",code:"FER",who:"Ferrari",teams:["ferrari"],title:"300 third places",now:299,tgt:300,unit:"P3s",odds:"likely",
-   need:"Hamilton or Leclerc finishes third",
-   why:"Ferrari would become the first constructor in history to record 300 third-place finishes."},
-  {scope:"weekend",code:"VER",who:"Max Verstappen",teams:["redbull"],title:"Fifth on fastest laps",now:38,tgt:39,unit:"fastest laps",odds:"inplay",
-   need:"Set the race's fastest lap",
-   why:"He is level with Sebastian Vettel on 38. One more moves him clear into fifth place on the all-time list."},
-  {scope:"weekend",code:"VER",who:"Max Verstappen",teams:["redbull"],title:"Pole-to-win: clear of Schumacher",now:40,tgt:41,unit:"wins from pole",odds:"inplay",
-   need:"Win from pole position",
-   why:"His win from pole in Las Vegas drew him level with Schumacher on 40. Only Lewis Hamilton, on 61, has more."},
-  {scope:"weekend",code:"VER",who:"Max Verstappen",teams:["redbull"],title:"Lights to flag, second all-time",now:19,tgt:20,unit:"races led throughout",odds:"inplay",
-   need:"Lead every lap of a race",
-   why:"Tied with Ayrton Senna on 19. Hamilton's 23 is the record."},
-  {scope:"weekend",code:"NOR",who:"Lando Norris",teams:["mclaren"],title:"Fifteen wins",now:14,tgt:15,unit:"wins",odds:"inplay",
-   need:"Win a race",
-   why:"Currently level with Graham Hill, Jack Brabham and Emerson Fittipaldi. A 15th win matches Jenson Button."},
-  {scope:"weekend",code:"LEC",who:"Charles Leclerc",teams:["ferrari"],title:"28 poles in red",now:27,tgt:28,unit:"Ferrari poles",odds:"inplay",
-   need:"Take pole position",
-   why:"Would equal Nigel Mansell's 28 with Williams, eighth on the list of most poles with a single team."},
-  {scope:"weekend",code:"HAM",who:"Lewis Hamilton",teams:["ferrari"],title:"Podium number 210",now:209,tgt:210,unit:"podiums",odds:"inplay",
-   need:"Top-three finish",
-   why:"Extends his own all-time record. Michael Schumacher is next best with 155. Abu Dhabi will be Hamilton's 403rd start."},
-  {scope:"weekend",code:"ALO",who:"Fernando Alonso",teams:["aston"],title:"Most starts, ever",now:447,tgt:448,unit:"starts",odds:"certain",
-   need:"Take the start",
-   why:"Every race extends his all-time record. He has signed for 2027, so it will keep growing; Hamilton is second on 402."},
-  {scope:"weekend",code:"10+",who:"Leclerc or Piastri",teams:["ferrari","mclaren"],title:"Ten wins, no crown",now:9,tgt:10,unit:"wins",odds:"long",
-   need:"Either driver wins",
-   why:"Both sit on nine. A tenth would add them to the eight drivers who have won ten or more Grands Prix without a title."},
-  {scope:"weekend",code:"GS",who:"Verstappen or Hamilton",teams:["redbull","ferrari"],title:"Grand Slam number seven",now:6,tgt:7,unit:"Grand Slams",odds:"long",
-   need:"Pole, win, lead every lap and fastest lap",
-   why:"Either would move outright second behind Jim Clark's eight."},
-  {scope:"weekend",code:"VER",who:"Max Verstappen",teams:["redbull"],title:"Winner from 12 grid slots",now:11,tgt:12,unit:"grid slots",odds:"long",
-   need:"Win from 8th, 11th to 13th, 15th, 16th or 18th to 22nd",
-   why:"He already holds the record for winning from the most different starting positions."},
-  {scope:"weekend",code:"ALO",who:"Fernando Alonso",teams:["aston"],title:"Pass Prost on podiums",now:106,tgt:107,unit:"podiums",odds:"long",
-   need:"Top-three finish",
-   why:"Would take him fifth all-time. A win would set a new record for the longest gap between victories; his last came in Spain 2013."},
-  {scope:"weekend",code:"P6",who:"Sainz or Alonso",teams:["williams","aston"],title:"Kings of sixth",now:26,tgt:27,unit:"sixth places",odds:"long",
-   need:"Finish sixth",
-   why:"Felipe Massa holds the record with 27 sixth-place finishes. Both Spaniards are on 26."},
-  {scope:"weekend",code:"NEW",who:"A first-time winner",teams:["field"],title:"14 winners on one grid",now:13,tgt:14,unit:"winners",odds:"long",
-   need:"Maiden win for Hadjar, Lawson, Bearman or another",
-   why:"The next race would then field 14 previous winners, the most since the 1980 British Grand Prix."},
-  {scope:"weekend",code:"CAD",who:"Cadillac",teams:["cadillac"],title:"First championship points",now:0,tgt:1,unit:"points",odds:"long",
-   need:"Bottas or Pérez in the top ten",
-   why:"The new team is still scoreless after 22 rounds. A milestone rather than a record, but the one the paddock is waiting for."},
-
-  {scope:"weekend",code:"VER",who:"Max Verstappen",teams:["redbull"],title:"Abu Dhabi outright king",now:5,tgt:6,unit:"wins",odds:"inplay",
-   need:"Win the finale",
-   why:"He and Hamilton share the Yas Marina record on five wins each. A sixth breaks the tie."},
-  {scope:"weekend",code:"HAM",who:"Lewis Hamilton",teams:["ferrari"],title:"Abu Dhabi record, his way",now:5,tgt:6,unit:"wins",odds:"long",
-   need:"Win at Yas Marina",
-   why:"His last Abu Dhabi win came in 2019. A sixth would take the venue record outright."},
-
   {scope:"future",code:"ANT",who:"Kimi Antonelli",teams:["mercedes"],title:"Most wins by an Italian",now:10,tgt:14,unit:"wins",odds:"long",
-   need:"Four more wins (2027)",
-   why:"Alberto Ascari's 13 is the Italian record. Antonelli can reach at most 11 this year, so this one is a 2027 story."},
+   need:"Four more wins in 2027",
+   why:"Alberto Ascari's 13 is the Italian record. Antonelli ended his title-winning 2026 season on ten."},
   {scope:"future",code:"MER",who:"Mercedes",teams:["mercedes"],title:"Tenth constructors' title",now:9,tgt:10,unit:"titles",odds:"inplay",
    need:"Defend the crown in 2027",
    why:"Nine titles tie Williams. A tenth would match McLaren for second; Ferrari lead with 16."},
-  {scope:"future",code:"VER",who:"Max Verstappen",teams:["redbull"],title:"Most wins with one team",now:75,tgt:85,unit:"wins",odds:"long",
-   need:"Ten more Red Bull wins",
-   why:"Hamilton won 84 times with Mercedes. Verstappen already passed Schumacher's 72 with Ferrari for second."},
-  {scope:"future",code:"ALO",who:"Fernando Alonso",teams:["aston"],title:"450 starts",now:447,tgt:450,unit:"starts",odds:"likely",
+  {scope:"future",code:"VER",who:"Max Verstappen",teams:["redbull"],title:"Most wins with one team",now:76,tgt:85,unit:"wins",odds:"long",
+   need:"Nine more Red Bull wins",
+   why:"Hamilton won 84 times with Mercedes. Verstappen's Abu Dhabi win was his 76th for Red Bull, already second on this list."},
+  {scope:"future",code:"ALO",who:"Fernando Alonso",teams:["aston"],title:"450 starts",now:448,tgt:450,unit:"starts",odds:"likely",
    need:"Race into 2027",
-   why:"He will end 2026 on 448 and has signed for a 24th season, so 450 should come early next year."}
+   why:"He ended 2026 on 448 starts and has signed for a 24th season, so 450 should come early next year."}
 ];
 
 /* single-season points, current 25-point system (2010 onward) */
@@ -598,7 +539,7 @@ const LADDER = [
   {lab:"Lewis Hamilton",yr:2018,pts:408,team:"mercedes"},
   {lab:"Sebastian Vettel",yr:2013,pts:397,team:"redbull"}
 ];
-const KIMI = {lab:"Kimi Antonelli",yr:2026,pts:427,max:452,wins:10};
+const KIMI = {lab:"Kimi Antonelli",yr:2026,pts:442,max:442,wins:10};
 
 const RACES = [
   {name:"Abu Dhabi",round:"R23",date:"Sun 6 Dec",laps:58,km:"5.281 km",next:true,items:[
@@ -609,12 +550,12 @@ const RACES = [
 ];
 
 const FALLEN = [
-  {when:"Las Vegas",t:"Verstappen's Vegas hat-trick",d:"His third win on the Strip, after 2023 and 2025. No one else has won here more than once."},
-  {when:"Las Vegas",t:"Verstappen equals Schumacher",d:"His 40th win from pole matches Schumacher for second all-time, behind Hamilton's 61."},
-  {when:"Las Vegas",t:"Norris clear of Button",d:"Second place gave Norris his 51st podium, one more than Jenson Button."},
   {when:"Qatar",t:"Antonelli, youngest to ten wins",d:"His tenth Grand Prix win came at 20. Vettel and Verstappen were both 23 when they reached ten."},
-  {when:"Qatar",t:"Antonelli passes Hamilton's 413",d:"His 427 points are now the most by a Mercedes driver in one season, beating Hamilton's 2019 total."},
-  {when:"Qatar",t:"Antonelli level with Bottas",d:"Ten wins puts him level with Valtteri Bottas for third on Mercedes' all-time win list."}
+  {when:"Qatar",t:"Antonelli passes Hamilton's 413",d:"His points total became the most by a Mercedes driver in one season, beating Hamilton's 2019 total."},
+  {when:"Abu Dhabi",t:"Verstappen, Abu Dhabi king",d:"His sixth win at Yas Marina, from fourth on the grid, breaks his tie with Hamilton for the most Abu Dhabi wins."},
+  {when:"Abu Dhabi",t:"Verstappen fifth on fastest laps",d:"His 39th fastest lap moves him clear of Sebastian Vettel into fifth place all-time."},
+  {when:"Abu Dhabi",t:"Antonelli's third-best season",d:"Third place took him to 442 points, past Verstappen's 437 from 2024. Only Verstappen's 2022 and 2023 totals are higher."},
+  {when:"Abu Dhabi",t:"Antonelli's 18 podiums",d:"He is only the third driver to score 18 podiums in one season, after Verstappen and Norris."}
 ];
 
 /* ============================================================
@@ -725,7 +666,11 @@ const HISTORY = {
       ["record","Antonelli: youngest driver to ten wins"],
       ["mile","Antonelli: most points in a season for Mercedes"],
       ["mile","Antonelli's 10th win equals Bottas on Mercedes' list"]]},
-    {r:23,d:"2026-12-06",gp:"Abu Dhabi GP",recs:null}
+    {r:23,d:"2026-12-06",gp:"Abu Dhabi GP",w:"Max Verstappen",team:"redbull",recs:[
+      ["track","Verstappen: record sixth Abu Dhabi GP win"],
+      ["mile","Verstappen's 39th fastest lap passes Vettel for fifth"],
+      ["first","Six different leaders, first time since 2013"],
+      ["mile","Antonelli: third driver to 18 podiums in a season"]]}
   ],
   2025: [
     {r:1,d:"2025-03-16",gp:"Australian GP",w:"Lando Norris",team:"mclaren",recs:[
@@ -1124,8 +1069,8 @@ const HISTORY = {
   ]
 };
 
-const DRIVERS = [["Kimi Antonelli","mercedes",427],["Max Verstappen","redbull",316],["George Russell","mercedes",282],["Lewis Hamilton","ferrari",275],["Lando Norris","mclaren",274],["Charles Leclerc","ferrari",256],["Oscar Piastri","mclaren",182],["Isack Hadjar","redbull",126]];
-const CONSTRUCTORS = [["Mercedes","mercedes",709],["Ferrari","ferrari",531],["Red Bull","redbull",456],["McLaren","mclaren",456],["Racing Bulls","rb",116]];
+const DRIVERS = [["Kimi Antonelli","mercedes",442],["Max Verstappen","redbull",341],["George Russell","mercedes",294],["Lando Norris","mclaren",284],["Lewis Hamilton","ferrari",283],["Charles Leclerc","ferrari",262],["Oscar Piastri","mclaren",200],["Isack Hadjar","redbull",130]];
+const CONSTRUCTORS = [["Mercedes","mercedes",736],["Ferrari","ferrari",545],["Red Bull","redbull",485],["McLaren","mclaren",484],["Racing Bulls","rb",116]];
 
 /* ============================ RENDER ============================ */
 const $ = s => document.querySelector(s);
