@@ -344,12 +344,12 @@ html.installed .lp-bar { display: none !important; }
   <div class="over-box quit-box" role="dialog" aria-modal="true" aria-labelledby="quitTitle">
     <h2 class="over-title" id="quitTitle">LEAVE THIS RUN?</h2>
     <div class="over-score" id="quitScore">You're on <b>0</b> digits</div>
-    <p class="miss-note">Leaving ends the run and it won't count.</p>
+    <p class="miss-note" id="quitNote">Leaving ends the run and it won't count.</p>
     <div class="over-actions">
       <button class="btn2" id="quitExit">EXIT</button>
       <button class="start" id="quitStay">CONTINUE</button>
     </div>
-    <p class="hint">Keyboard: Enter to continue, Esc to exit</p>
+    <p class="hint" id="quitHint">Keyboard: Enter to continue, Esc to exit</p>
   </div>
 </div>
 
@@ -660,16 +660,33 @@ html.installed .lp-bar { display: none !important; }
       if (isRecord && pos > 0) jingle([523, 659, 784, 1047]);
     }, typed === null ? 0 : 650);
   }
-  // Leaving mid-streak asks first: CONTINUE resumes, EXIT abandons the run
+  // Leaving or restarting mid-streak asks first: CONTINUE resumes, the other button drops the run
   function inStreak() { return playing && pos > trainFrom; }
-  function askMenu() {
-    if (!inStreak()) { toMenu(); return; }
-    const n = pos - trainFrom;
+  let quitAction = "menu"; // "menu" = MENU / Esc, "restart" = RESTART key
+  function askConfirm(action) {
+    quitAction = action;
+    const n = pos - trainFrom, restart = action === "restart";
+    $("quitTitle").textContent = restart ? "RESTART THIS RUN?" : "LEAVE THIS RUN?";
     $("quitScore").innerHTML = training
       ? "You're on <b>" + n + "</b> right from digit #" + (trainFrom + 1)
       : "You're on <b>" + n + "</b> digit" + (n === 1 ? "" : "s");
+    $("quitNote").textContent = restart
+      ? (training ? "Restarting takes you back to digit #" + (trainFrom + 1) + "." : "Restarting takes you back to 3. and this run won't count.")
+      : "Leaving ends the run and it won't count.";
+    $("quitExit").textContent = restart ? "RESTART" : "EXIT";
+    $("quitHint").textContent = "Keyboard: Enter to continue, Esc to " + (restart ? "restart" : "exit");
     $("quit").hidden = false;
     $("quitStay").focus();
+  }
+  function confirmQuit() { if (quitAction === "restart") { closeQuit(); restartSame(); } else toMenu(); }
+  function askMenu() {
+    if (!inStreak()) { toMenu(); return; }
+    askConfirm("menu");
+  }
+  function askRestart() {
+    if (!playing) return;
+    if (!inStreak()) { restartSame(); return; }
+    askConfirm("restart");
   }
   function closeQuit() { $("quit").hidden = true; }
   window.addEventListener("beforeunload", (e) => { if (inStreak()) { e.preventDefault(); e.returnValue = ""; } });
@@ -691,7 +708,7 @@ html.installed .lp-bar { display: none !important; }
   document.addEventListener("keydown", (e) => {
     if (!$("quit").hidden) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); closeQuit(); }
-      else if (e.key === "Escape") toMenu();
+      else if (e.key === "Escape") confirmQuit();
       return;
     }
     if (!$("over").hidden) {
@@ -728,8 +745,8 @@ html.installed .lp-bar { display: none !important; }
   $("menuBtn").addEventListener("click", toMenu);
   $("backBtn").addEventListener("click", askMenu);
   $("quitStay").addEventListener("click", closeQuit);
-  $("quitExit").addEventListener("click", toMenu);
-  $("restartBtn").addEventListener("click", () => { if (playing) restartSame(); });
+  $("quitExit").addEventListener("click", confirmQuit);
+  $("restartBtn").addEventListener("click", askRestart);
   $("soundBtn").addEventListener("click", toggleSound);
   $("soundBtn2").addEventListener("click", toggleSound);
   $("layoutBtn").addEventListener("click", toggleLayout);
