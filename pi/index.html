@@ -690,7 +690,9 @@ html.installed .lp-bar { display: none !important; }
   }
   function closeQuit() { $("quit").hidden = true; }
   window.addEventListener("beforeunload", (e) => { if (inStreak()) { e.preventDefault(); e.returnValue = ""; } });
+  let updateReady = false;
   function toMenu() {
+    if (updateReady) { location.reload(); return; }
     closeQuit();
     playing = false; $("over").hidden = true; $("hudMode").hidden = true; show("home"); renderHome();
   }
@@ -782,6 +784,15 @@ html.installed .lp-bar { display: none !important; }
   try {
     if ("serviceWorker" in navigator && /(^|\.)luciopuccio\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) {
       window.addEventListener("load", () => { navigator.serviceWorker.register("/pi/sw.js", { scope: "/pi/" }).catch(() => {}); });
+      // A newer version has been saved: reload into it now if you're on the menu,
+      // otherwise as soon as you get back to the menu (never mid-run).
+      const hadController = !!navigator.serviceWorker.controller;
+      const update = () => {
+        if (!playing && $("over").hidden && $("quit").hidden && !$("home").hidden) location.reload();
+        else updateReady = true;
+      };
+      navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "pi-updated") update(); });
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadController) update(); });
     }
   } catch (e) {}
 })();

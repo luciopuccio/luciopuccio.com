@@ -3,10 +3,11 @@
   - On install it saves the game, the site bar, the icons and the arcade fonts
     (all hosted on luciopuccio.com; the game makes no outside requests).
   - Files are served from the saved copy straight away (works with no signal),
-    while a fresh copy is fetched in the background for next time.
+    while a fresh copy is fetched in the background. When the game page has
+    changed, the open game is told and reloads at a safe moment (not mid-run).
   Bump VERSION to force every phone to drop its old copy.
 */
-const VERSION = 'pi-arcade-v2';
+const VERSION = 'pi-arcade-v3';
 const CORE = [
   '/pi/',
   '/nav.js',
@@ -47,9 +48,19 @@ self.addEventListener('fetch', (event) => {
     const key = isOurs && req.mode === 'navigate' ? '/pi/' : req;
     const cached = await cache.match(key, { ignoreSearch: true });
 
-    // Stale-while-revalidate for the game's own files
-    const refresh = fetch(req).then((res) => {
-      if (res.ok) cache.put(key, res.clone());
+    // Stale-while-revalidate for the game's own files. If the game page itself
+    // has changed, tell the open game so it can reload into the new version.
+    const before = cached ? cached.clone() : null;
+    const refresh = fetch(req).then(async (res) => {
+      if (!res.ok) return res;
+      let changed = false;
+      if (before && req.mode === 'navigate') {
+        try { changed = (await res.clone().text()) !== (await before.text()); } catch (e) {}
+      }
+      await cache.put(key, res.clone());
+      if (changed) {
+        for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ type: 'pi-updated' });
+      }
       return res;
     }).catch(() => null);
     if (cached) { event.waitUntil(refresh); return cached; }
