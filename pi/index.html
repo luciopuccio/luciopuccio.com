@@ -671,7 +671,7 @@ html.installed .lp-bar { display: none !important; }
       ? "You're on <b>" + n + "</b> right from digit #" + (trainFrom + 1)
       : "You're on <b>" + n + "</b> digit" + (n === 1 ? "" : "s");
     $("quitNote").textContent = restart
-      ? (training ? "Restarting takes you back to digit #" + (trainFrom + 1) + "." : "Restarting takes you back to 3. and this run won't count.")
+      ? (training ? "Restarting takes you back to digit #" + (trainFrom + 1) + "." : "This will take you back to the beginning, and this run won't count.")
       : "Leaving ends the run and it won't count.";
     $("quitExit").textContent = restart ? "RESTART" : "EXIT";
     $("quitHint").textContent = "Keyboard: Enter to continue, Esc to " + (restart ? "restart" : "exit");
