@@ -78,6 +78,7 @@ td:last-child,th:last-child{text-align:left}
 </div>
 <div class="kpis">
 <div class="kpi" style="--c:var(--or)"><span>Total distance</span><strong id="k1"></strong></div>
+<div class="kpi" style="--c:#fb7185"><span>Avg distance per ride</span><strong id="k6"></strong></div>
 <div class="kpi" style="--c:var(--cy)"><span>Total time</span><strong id="k2"></strong></div>
 <div class="kpi" style="--c:var(--vi)"><span>Overall avg speed</span><strong id="k3"></strong></div>
 <div class="kpi" style="--c:var(--am)"><span>Total calories</span><strong id="k4"></strong></div>
@@ -129,10 +130,11 @@ $("#hd").innerHTML=COLS.map(([k,l])=>`<th data-k="${k}"><button type="button">${
 $("#hd").onclick=e=>{const th=e.target.closest("th[data-k]");if(!th)return;const k=th.dataset.k;if(sortKey===k)dir=-dir;else{sortKey=k;dir=-1}renderTable()};
 
 function kpis(){
-  const K=["#k1","#k2","#k3","#k4","#k5"];
+  const K=["#k1","#k6","#k2","#k3","#k4","#k5"];
   if(!rides){K.forEach(k=>$(k).textContent="–");return}
   const n=view.length,tr=view.filter(r=>r.t),t=sum(tr.map(r=>r.t)),tm=sum(tr.map(r=>r.mi)),tps=view.filter(r=>r.tp!=null);
   $("#k1").innerHTML=fNum(sum(view.map(r=>r.mi)))+" <small>miles</small>";
+  $("#k6").innerHTML=n?fNum(sum(view.map(r=>r.mi))/n)+" <small>miles</small>":"–";
   $("#k2").textContent=fT(t);
   $("#k3").innerHTML=(t?fNum(tm/(t/3600)):"–")+" <small>mph</small>";
   $("#k4").innerHTML=fNum(sum(view.map(r=>r.cal||0)),0)+" <small>kcal</small>";
