@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <script src="/nav.js" data-theme="light"></script>
 <title>F1 Record Watch</title>
+<meta name="claude:search" content="A Formula 1 records site. It shows which records could fall next, a race-by-race history of records broken since 2020, and a page for each driver on the 2026 grid with career numbers, records held and season results. White, sporty timing-screen look with team colours. Also known as an F1 stats or F1 record tracker.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,7 +185,45 @@ h2{font-family:var(--display);font-weight:900;font-size:clamp(34px,5vw,52px);lin
 .views{display:flex;gap:6px;flex-wrap:wrap}
 .views a{font:800 13px/1 var(--body);font-style:italic;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;padding:9px 12px;border:2px solid var(--ink);color:var(--ink);transform:skewX(-8deg);display:inline-block}
 .views a[aria-current="page"]{background:var(--ink);color:#fff}
-.view-history .live-only{display:none!important}
+.view-history .live-only,.view-drivers .live-only{display:none!important}
+body:not(.view-drivers) .drivers-only{display:none!important}
+
+/* driver pages */
+.pick{display:flex;flex-wrap:wrap;gap:7px;padding-top:22px}
+.pick a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.pick a::before{content:"";width:10px;height:10px;background:var(--c);transform:skewX(-10deg)}
+.pick a:hover{border-color:var(--ink)}.pick a[aria-current="page"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.step{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}.step a{font-weight:700;padding:10px 0}
+.drv-hero{padding-block:30px 0}
+.career td small{display:block;font-size:13px;font-weight:400;color:var(--ink-2)}
+.drv-hero h1{font-size:clamp(46px,9.5vw,124px);line-height:.98}
+.crown{display:inline-block;background:var(--tc-ink);color:#fff;font:800 15px/1 var(--body);font-style:italic;padding:9px 13px;transform:skewX(-8deg);margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px 20px;margin:22px 0 0}
+.facts dt{font-size:13px;color:var(--ink-2)}.facts dd{margin:0;font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;column-gap:20px;border-block:2px solid var(--ink);margin-top:36px}
+.nums div{padding:16px 0 14px}.nums b{display:block;font-family:var(--display);font-weight:900;font-size:clamp(32px,4.6vw,60px);line-height:.95;font-variant-numeric:tabular-nums}
+.nums span{font-size:14px;color:var(--ink-2)}
+.held{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;border-top:2px solid var(--ink)}
+.held li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.held b{font-weight:600;line-height:1.3}.held small{display:block;font-size:14px;font-weight:400;color:var(--ink-2)}
+.held span{font-family:var(--display);font-weight:800;font-size:25px;line-height:1;white-space:nowrap;color:var(--tc-ink)}
+.held li.top{grid-column:1/-1;padding:20px 0}.held li.top b{font-family:var(--display);font-weight:900;font-size:clamp(30px,4.4vw,48px);line-height:.95;text-transform:uppercase}
+.held li.top small{font-family:var(--body);text-transform:none;font-size:15px;line-height:1.45;margin-top:6px}.held li.top span{font-size:clamp(34px,5vw,60px);font-weight:900}
+.season{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.season li{position:relative;padding:9px 9px 8px;background:var(--tarmac);min-width:0;font-size:13px;line-height:1.2}
+.season b{display:block;font-family:var(--display);font-weight:900;font-size:32px;line-height:1}
+.season .win{background:var(--tc-ink);color:#fff}.season .pod{background:var(--ink);color:#fff}.season .out{background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink-2)}
+.season i{display:block;font:600 13px/1.2 var(--body);margin-top:3px}
+.drv-hero h1 em{color:var(--tc)}
+.grid.one{grid-template-columns:minmax(0,1fr)}
+.career{overflow-x:auto}.career .table th{text-align:right;font-weight:600;font-size:14px;color:var(--ink-2);padding:8px 0 8px 12px;border-bottom:2px solid var(--ink)}
+.career .table td,.career .table td:first-child{width:auto;text-align:right;font-family:var(--body);color:var(--ink);padding-left:12px;font-variant-numeric:tabular-nums}
+.career .table :is(th,td):first-child{text-align:left;padding-left:0;font-weight:600}
+.after{margin:16px 0 0;color:var(--ink-2);font-size:15px;max-width:75ch}
+@media (max-width:860px){.held{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.pick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.pick a{min-height:44px}}
+@media (max-width:560px){.career .table{font-size:13px}.career .table :is(th,td){padding-left:4px!important;font-size:13px!important}.career .table :is(th,td):nth-child(6){display:none}.career .table :is(th,td):first-child{padding-left:0!important}}
+
 body:not(.view-history) .history-only{display:none!important}
 
 /* record history calendar */
@@ -272,7 +311,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
 <header class="bar">
   <div class="wrap">
     <div class="brand"><span class="flag" aria-hidden="true"></span>F1 Record Watch</div>
-    <nav class="views" aria-label="Pages"><a href="#" id="nav-live">Next race</a><a href="#history" id="nav-history">Record history</a></nav>
+    <nav class="views" aria-label="Pages"><a href="#" id="nav-live">Next race</a><a href="#history" id="nav-history">Record history</a><a href="#drivers" id="nav-drivers">Drivers</a></nav>
     <div class="bar-right"><div class="asof" id="asof"></div><a class="official" id="official" href="https://www.formula1.com/" target="_blank" rel="noopener" title="Opens formula1.com, the official Formula 1 website">Go to the official F1 site ↗</a></div>
   </div>
 </header>
@@ -405,6 +444,8 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
   </div>
 </section>
 
+<div class="drivers-only" id="driver"></div>
+
 <footer>
   <div class="wrap">
     <div class="legal">
@@ -423,7 +464,7 @@ footer ul{margin:0;padding-left:18px;display:grid;gap:4px}
    ============================================================ */
 const META = {
   asOf: "Updated after Round 23 · Abu Dhabi · 6 Dec 2026",
-  refreshedUTC: "2026-12-21T08:40:00Z",   // when results and standings were last checked against the data source
+  refreshedUTC: "2026-12-24T08:42:00Z",   // when results and standings were last checked against the data source
   round: "Round 23 of 23",
   circuit: "Yas Marina Circuit · 58 laps",
   raceName: "Abu Dhabi Grand Prix",
@@ -468,11 +509,12 @@ const META = {
 };
 
 const TEAMS = {
-  mercedes:{name:"Mercedes",c:"var(--mercedes)"}, ferrari:{name:"Ferrari",c:"var(--ferrari)"},
-  mclaren:{name:"McLaren",c:"var(--mclaren)"}, redbull:{name:"Red Bull",c:"var(--redbull)"},
-  aston:{name:"Aston Martin",c:"var(--aston)"}, williams:{name:"Williams",c:"var(--williams)"},
-  rb:{name:"Racing Bulls",c:"var(--rb)"}, cadillac:{name:"Cadillac",c:"var(--cadillac)"},
-  alpine:{name:"Alpine",c:"var(--alpine)"}, alphatauri:{name:"AlphaTauri",c:"var(--alphatauri)"}, racingpoint:{name:"Racing Point",c:"var(--racingpoint)"},
+  mercedes:{name:"Mercedes",c:"var(--mercedes)",ink:"#007a75"}, ferrari:{name:"Ferrari",c:"var(--ferrari)",ink:"#c80000"},
+  mclaren:{name:"McLaren",c:"var(--mclaren)",ink:"#b04f00"}, redbull:{name:"Red Bull",c:"var(--redbull)",ink:"#2b4fb8"},
+  aston:{name:"Aston Martin",c:"var(--aston)",ink:"#00665e"}, williams:{name:"Williams",c:"var(--williams)",ink:"#0050e6"},
+  rb:{name:"Racing Bulls",c:"var(--rb)",ink:"#3a5fc4"}, cadillac:{name:"Cadillac",c:"var(--cadillac)",ink:"#2a2a2a"},
+  alpine:{name:"Alpine",c:"var(--alpine)",ink:"#00719e"}, alphatauri:{name:"AlphaTauri",c:"var(--alphatauri)"}, racingpoint:{name:"Racing Point",c:"var(--racingpoint)"},
+  haas:{name:"Haas",c:"var(--haas)",ink:"#5a6067"}, audi:{name:"Audi",c:"var(--audi)",ink:"#c8102e"},
   field:{name:"Whole grid",c:"var(--field)"}
 };
 
@@ -1072,6 +1114,448 @@ const HISTORY = {
 const DRIVERS = [["Kimi Antonelli","mercedes",442],["Max Verstappen","redbull",341],["George Russell","mercedes",294],["Lando Norris","mclaren",284],["Lewis Hamilton","ferrari",283],["Charles Leclerc","ferrari",262],["Oscar Piastri","mclaren",200],["Isack Hadjar","redbull",130]];
 const CONSTRUCTORS = [["Mercedes","mercedes",736],["Ferrari","ferrari",545],["Red Bull","redbull",485],["McLaren","mclaren",484],["Racing Bulls","rb",116]];
 
+/* ============================================================
+   DRIVER PAGES (opened with #drivers, or #drivers-<key> for one driver).
+   Drivers appear in the switcher in this order. "Next in his sights" comes
+   from RECORDS, matched on the surname in "last". noRecords:true turns the
+   records list into "Milestones so far".
+   results: [track, finish, "pole" if he started first]. "Out" = retired,
+   "DNS" = did not start.
+   career: [season, team, entered, wins, podiums, poles, fastest laps, points, finish]
+   Numbers are worked out from Jolpica-F1 race results after Abu Dhabi 2026.
+   ============================================================ */
+const PROFILES = {
+  antonelli: {
+    name:"Kimi Antonelli",
+    last:"Antonelli",
+    team:"mercedes",
+    badge:"2026 World Champion",
+    facts:[["Race number","12"],["Born","25 August 2006, Bologna"],["Nationality","Italian"],["Team","Mercedes, confirmed for 2027"],["First race","Australia 2025"]],
+    numbers:[["10","wins"],["21","podiums"],["7","pole positions"],["12","fastest laps"],["592","points"],["1","world title"]],
+    held:[
+      {"t":"Youngest world champion","m":"20y 68d","d":"Mexico City, 1 November 2026. Sebastian Vettel had held it since 2010, at 23 years and 134 days.","top":true},
+      {"t":"Youngest to ten wins","m":"20y 96d","d":"Qatar 2026"},
+      {"t":"Most wins in a row from a first win","m":"5","d":"China to Monaco 2026"},
+      {"t":"First to win from 19th on the grid","m":"19th","d":"Italy 2026"},
+      {"t":"Youngest pole position","m":"19y 202d","d":"China 2026"},
+      {"t":"Youngest championship leader","m":"19y 216d","d":"Japan 2026"},
+      {"t":"Youngest Grand Slam","m":"19y 286d","d":"Monaco 2026: pole, win, fastest lap, every lap led"},
+      {"t":"Youngest Monaco winner","m":"19y 286d","d":"Monaco 2026"},
+      {"t":"First three poles all turned into wins","m":"3 of 3","d":"China, Japan and Miami 2026. Nobody had done it before"},
+      {"t":"Youngest to lead a lap","m":"18y 224d","d":"Japan 2025"},
+      {"t":"Youngest fastest lap","m":"18y 224d","d":"Japan 2025"},
+      {"t":"Youngest Sprint pole","m":"18y 250d","d":"Miami 2025"},
+      {"t":"Youngest Sprint winner","m":"19y 313d","d":"Great Britain 2026"}],
+    season:2026,
+    seasonNote:"10 wins and 18 podiums. Entered 23 races, scored 442 points and finished 1st in the championship.",
+    results:[["Australia",2],["China",1,"pole"],["Japan",1,"pole"],["Miami",1,"pole"],["Canada",1],["Monaco",1,"pole"],["Barcelona","Out"],["Austria",3],["Britain",15,"pole"],["Belgium",1,"pole"],["Hungary",3],["Netherlands",2],["Italy",1],["Spain",1],["Azerbaijan",5],["Bahrain",2],["Singapore",3],["USA",1,"pole"],["Mexico",3],["São Paulo",5],["Las Vegas",4],["Qatar",1],["Abu Dhabi",3]],
+    career:[["2025","Mercedes",24,0,3,0,3,150,"7th"],["2026","Mercedes",23,10,18,7,9,442,"1st"],["Total","",47,10,21,7,12,592,""]],
+    before:"Before F1 he won the Italian and ADAC Formula 4 titles in 2022, then the Middle East and European Formula Regional titles in 2023."
+  },
+  verstappen: {
+    name:"Max Verstappen",
+    last:"Verstappen",
+    team:"redbull",
+    badge:"Four-time World Champion",
+    facts:[["Race number","3"],["Born","30 September 1997, Hasselt"],["Nationality","Dutch"],["Team","Red Bull, contract to 2030"],["First race","Australia 2015"]],
+    numbers:[["76","wins"],["141","podiums"],["51","pole positions"],["39","fastest laps"],["3,785.5","points"],["4","world titles"]],
+    held:[
+      {"t":"Most wins in a season","m":"19","d":"2023, from 22 races. No driver has won a bigger share of a season.","top":true},
+      {"t":"Most wins in a row","m":"10","d":"Miami to Italy 2023"},
+      {"t":"Most points in a season","m":"575","d":"2023"},
+      {"t":"Biggest title-winning margin","m":"290 pts","d":"2023"},
+      {"t":"Most podiums in a season","m":"21","d":"2023, from 22 races"},
+      {"t":"Most laps led in a season","m":"1,003","d":"2023"},
+      {"t":"Wins from pole in a season","m":"12","d":"2023"},
+      {"t":"Poles in a row","m":"8","d":"Abu Dhabi 2023 to Imola 2024. Level with Ayrton Senna"},
+      {"t":"Most Sprint wins","m":"14","d":"Career total"},
+      {"t":"Most days leading the title in a row","m":"1,029","d":"2022 to 2025"},
+      {"t":"Wins from the most grid slots","m":"11","d":"Career total"},
+      {"t":"Youngest race winner","m":"18y 228d","d":"Spain 2016"},
+      {"t":"Youngest points scorer","m":"17y 180d","d":"Malaysia 2015"},
+      {"t":"Youngest to start a race","m":"17y 166d","d":"Australia 2015"},
+      {"t":"Fastest winning average speed","m":"250.7 km/h","d":"Italy 2025"}],
+    season:2026,
+    seasonNote:"5 wins and 14 podiums. Entered 23 races, scored 341 points and finished 2nd in the championship.",
+    results:[["Australia",6],["China","Out"],["Japan",8],["Miami",5],["Canada",3],["Monaco","Out"],["Barcelona",4],["Austria",2],["Britain","Out"],["Belgium",3],["Hungary",2],["Netherlands","Out"],["Italy",3],["Spain",2],["Azerbaijan",2],["Bahrain",1,"pole"],["Singapore",1,"pole"],["USA",3],["Mexico",1],["São Paulo",2],["Las Vegas",1,"pole"],["Qatar",4],["Abu Dhabi",1]],
+    career:[["2015","Toro Rosso",19,0,0,0,0,49,"12th"],["2016","Toro Rosso, Red Bull",21,1,7,0,1,204,"5th"],["2017","Red Bull",20,2,4,0,1,168,"6th"],["2018","Red Bull",21,2,11,0,2,249,"4th"],["2019","Red Bull",21,3,9,2,3,278,"3rd"],["2020","Red Bull",17,2,11,1,3,214,"3rd"],["2021","Red Bull",22,10,18,10,6,395.5,"1st"],["2022","Red Bull",22,15,17,7,5,454,"1st"],["2023","Red Bull",22,19,21,12,9,575,"1st"],["2024","Red Bull",24,9,14,8,3,437,"1st"],["2025","Red Bull",24,8,15,8,3,421,"2nd"],["2026","Red Bull",23,5,14,3,3,341,"2nd"],["Total","",256,76,141,51,39,3785.5,""]],
+    before:"Champion in 2021, 2022, 2023 and 2024. Before F1 he was a karting world champion in 2013 and third in European Formula 3 in 2014."
+  },
+  russell: {
+    name:"George Russell",
+    last:"Russell",
+    team:"mercedes",
+    badge:"",
+    facts:[["Race number","63"],["Born","15 February 1998, King's Lynn"],["Nationality","British"],["Team","Mercedes, confirmed for 2027"],["First race","Australia 2019"]],
+    numbers:[["175","starts"],["8","wins"],["33","podiums"],["13","pole positions"],["13","fastest laps"],["1,327","points"]],
+    held:[
+      {"t":"Shortest race lap ever","m":"55.4s","d":"Sakhir 2020, on Bahrain's outer circuit","top":true},
+      {"t":"Closest fight for pole","m":"0.000s","d":"Canada 2024. Same time as Verstappen; Russell set it first"},
+      {"t":"Most race finishes in a season","m":"24 of 24","d":"2025. Level with Oscar Piastri in 2024"}],
+    season:2026,
+    seasonNote:"3 wins and 9 podiums. Entered 23 races, scored 294 points and finished 3rd in the championship.",
+    results:[["Australia",1,"pole"],["China",2],["Japan",4],["Miami",4],["Canada","Out","pole"],["Monaco",12],["Barcelona",2,"pole"],["Austria",1,"pole"],["Britain",2],["Belgium","Out"],["Hungary",7],["Netherlands",3],["Italy",2],["Spain",5],["Azerbaijan",1,"pole"],["Bahrain","Out"],["Singapore",9],["USA",8],["Mexico",6],["São Paulo",4],["Las Vegas",9],["Qatar",2,"pole"],["Abu Dhabi",4]],
+    career:[["2019","Williams",21,0,0,0,0,0,"20th"],["2020","Williams, Mercedes",17,0,0,0,1,3,"18th"],["2021","Williams",22,0,1,0,0,16,"15th"],["2022","Mercedes",22,1,8,1,4,275,"4th"],["2023","Mercedes",22,0,2,0,1,175,"8th"],["2024","Mercedes",24,2,4,4,2,245,"6th"],["2025","Mercedes",24,2,9,2,3,319,"4th"],["2026","Mercedes",23,3,9,6,2,294,"3rd"],["Total","",175,8,33,13,13,1327,""]],
+    before:"Before F1 he won the GP3 title in 2017 and Formula 2 in 2018."
+  },
+  norris: {
+    name:"Lando Norris",
+    last:"Norris",
+    team:"mclaren",
+    badge:"2025 World Champion",
+    facts:[["Race number","1"],["Born","13 November 1999, Bristol"],["Nationality","British"],["Team","McLaren, contract to 2030"],["First race","Australia 2019"]],
+    numbers:[["14","wins"],["51","podiums"],["20","pole positions"],["20","fastest laps"],["1,714","points"],["1","world title"]],
+    held:[
+      {"t":"Most different tracks won at before a repeat","m":"11","d":"His first 11 wins, 2024 to 2025, all came at different circuits.","top":true}],
+    season:2026,
+    seasonNote:"3 wins and 7 podiums. Entered 23 races, scored 284 points and finished 4th in the championship.",
+    results:[["Australia",5],["China","DNS"],["Japan",5],["Miami",2],["Canada","Out"],["Monaco","Out"],["Barcelona",3],["Austria",7],["Britain",4],["Belgium",7],["Hungary",1,"pole"],["Netherlands",1,"pole"],["Italy",4],["Spain",3,"pole"],["Azerbaijan","Out"],["Bahrain",9],["Singapore",4],["USA",5],["Mexico",5],["São Paulo",1,"pole"],["Las Vegas",2],["Qatar",5],["Abu Dhabi",5]],
+    career:[["2019","McLaren",21,0,0,0,0,49,"11th"],["2020","McLaren",17,0,1,0,2,97,"9th"],["2021","McLaren",22,0,4,1,1,160,"6th"],["2022","McLaren",22,0,1,0,2,122,"7th"],["2023","McLaren",22,0,7,0,1,205,"6th"],["2024","McLaren",24,4,13,8,6,374,"2nd"],["2025","McLaren",24,7,18,7,6,423,"1st"],["2026","McLaren",23,3,7,4,2,284,"4th"],["Total","",175,14,51,20,20,1714,""]],
+    before:"Before F1 he won European Formula 3 in 2017 and was Formula 2 runner-up in 2018."
+  },
+  hamilton: {
+    name:"Lewis Hamilton",
+    last:"Hamilton",
+    team:"ferrari",
+    badge:"Seven-time World Champion",
+    facts:[["Race number","44"],["Born","7 January 1985, Stevenage"],["Nationality","British"],["Team","Ferrari, contract to 2027"],["First race","Australia 2007"]],
+    numbers:[["106","wins"],["209","podiums"],["105","pole positions"],["70","fastest laps"],["5,301.5","points"],["7","world titles"]],
+    held:[
+      {"t":"Most wins","m":"106","d":"2007 to 2026. Michael Schumacher is next with 91.","top":true},
+      {"t":"Most world titles","m":"7","d":"Level with Michael Schumacher"},
+      {"t":"Most pole positions","m":"105","d":"Career total"},
+      {"t":"Most podiums","m":"209","d":"Career total"},
+      {"t":"Most points","m":"5,301.5","d":"Career total"},
+      {"t":"Most wins with one team","m":"84","d":"Mercedes, 2013 to 2024"},
+      {"t":"Most laps led","m":"5,531","d":"Career total"},
+      {"t":"Most races led","m":"197","d":"Career total"},
+      {"t":"Wins at the most circuits","m":"31","d":"Career total"},
+      {"t":"Most wins at one circuit","m":"9","d":"Silverstone"},
+      {"t":"Most seasons with a win","m":"17","d":"2007 to 2026"},
+      {"t":"Longest span between first and last win","m":"19y 4d","d":"Canada 2007 to Barcelona 2026"},
+      {"t":"Points finishes in a row","m":"48","d":"Britain 2018 to Bahrain 2020"},
+      {"t":"Starts in a row","m":"265","d":"Australia 2007 to Bahrain 2020"},
+      {"t":"Most second places","m":"60","d":"Career total"}],
+    season:2026,
+    seasonNote:"1 win and 7 podiums. Entered 23 races, scored 283 points and finished 5th in the championship.",
+    results:[["Australia",4],["China",3],["Japan",6],["Miami",6],["Canada",2],["Monaco",2],["Barcelona",1],["Austria",5],["Britain",3],["Belgium",4],["Hungary",5],["Netherlands",4],["Italy",6],["Spain","Out"],["Azerbaijan",6],["Bahrain",3],["Singapore",6],["USA",4],["Mexico",2,"pole"],["São Paulo",9],["Las Vegas",7],["Qatar",6],["Abu Dhabi",6]],
+    career:[["2007","McLaren",17,4,12,6,2,109,"2nd"],["2008","McLaren",18,5,10,7,1,98,"1st"],["2009","McLaren",17,2,5,4,0,49,"5th"],["2010","McLaren",19,3,9,1,5,240,"4th"],["2011","McLaren",19,3,6,1,3,227,"5th"],["2012","McLaren",20,4,7,7,1,190,"4th"],["2013","Mercedes",19,1,5,5,1,189,"4th"],["2014","Mercedes",19,11,16,7,7,384,"1st"],["2015","Mercedes",19,10,17,11,8,381,"1st"],["2016","Mercedes",21,10,17,12,3,380,"2nd"],["2017","Mercedes",20,9,13,11,7,363,"1st"],["2018","Mercedes",21,11,17,11,3,408,"1st"],["2019","Mercedes",21,11,17,5,6,413,"1st"],["2020","Mercedes",16,11,14,10,6,347,"1st"],["2021","Mercedes",22,8,17,5,6,387.5,"2nd"],["2022","Mercedes",22,0,9,0,2,240,"6th"],["2023","Mercedes",22,0,6,1,4,234,"3rd"],["2024","Mercedes",24,2,5,0,2,223,"7th"],["2025","Ferrari",24,0,0,0,1,156,"6th"],["2026","Ferrari",23,1,7,1,2,283,"5th"],["Total","",403,106,209,105,70,5301.5,""]],
+    before:"Champion in 2008, 2014, 2015, 2017, 2018, 2019 and 2020. Before F1 he won the Formula 3 Euro Series in 2005 and GP2 in 2006."
+  },
+  leclerc: {
+    name:"Charles Leclerc",
+    last:"Leclerc",
+    team:"ferrari",
+    badge:"",
+    facts:[["Race number","16"],["Born","16 October 1997, Monte Carlo"],["Nationality","Monegasque"],["Team","Ferrari, confirmed for 2027"],["First race","Australia 2018"]],
+    numbers:[["194","starts"],["9","wins"],["56","podiums"],["27","pole positions"],["15","fastest laps"],["1,934","points"]],
+    held:[
+      {"t":"Most poles without a title","m":"27","d":"Valtteri Bottas is next on 20.","top":true},
+      {"t":"Most points without a title","m":"1,934","d":"Career total"}],
+    season:2026,
+    seasonNote:"1 win and 6 podiums. Entered 23 races, scored 262 points and finished 6th in the championship.",
+    results:[["Australia",3],["China",4],["Japan",3],["Miami",8],["Canada",4],["Monaco","Out"],["Barcelona","Out"],["Austria",8],["Britain",1],["Belgium",2],["Hungary",4],["Netherlands",5],["Italy","Out"],["Spain",4],["Azerbaijan",4],["Bahrain",4],["Singapore",2],["USA",2],["Mexico",4],["São Paulo",8],["Las Vegas",10],["Qatar",7],["Abu Dhabi",7]],
+    career:[["2018","Sauber",21,0,0,0,0,39,"13th"],["2019","Ferrari",21,2,10,7,4,264,"4th"],["2020","Ferrari",17,0,2,0,0,98,"8th"],["2021","Ferrari",22,0,1,2,0,159,"7th"],["2022","Ferrari",22,3,11,9,3,308,"2nd"],["2023","Ferrari",22,0,6,5,0,206,"5th"],["2024","Ferrari",24,3,13,3,3,356,"3rd"],["2025","Ferrari",24,0,7,1,1,242,"5th"],["2026","Ferrari",23,1,6,0,4,262,"6th"],["Total","",196,9,56,27,15,1934,""]],
+    before:"Before F1 he won GP3 in 2016 and Formula 2 in 2017."
+  },
+  piastri: {
+    name:"Oscar Piastri",
+    last:"Piastri",
+    team:"mclaren",
+    badge:"",
+    facts:[["Race number","81"],["Born","6 April 2001, Melbourne"],["Nationality","Australian"],["Team","McLaren, confirmed for 2027"],["First race","Bahrain 2023"]],
+    numbers:[["91","starts"],["9","wins"],["31","podiums"],["6","pole positions"],["9","fastest laps"],["999","points"]],
+    held:[
+      {"t":"Most race finishes in a season","m":"24 of 24","d":"2024. George Russell matched it in 2025.","top":true}],
+    season:2026,
+    seasonNote:"5 podiums. Entered 23 races, scored 200 points and finished 7th in the championship.",
+    results:[["Australia","DNS"],["China","DNS"],["Japan",2],["Miami",3],["Canada",11],["Monaco",4],["Barcelona",5],["Austria",4],["Britain",11],["Belgium",5],["Hungary","Out"],["Netherlands",6],["Italy",5],["Spain",8],["Azerbaijan",13],["Bahrain",6],["Singapore",5],["USA",7],["Mexico",13],["São Paulo",6],["Las Vegas",3],["Qatar",3],["Abu Dhabi",2]],
+    career:[["2023","McLaren",22,0,2,0,2,97,"9th"],["2024","McLaren",24,2,8,0,1,292,"4th"],["2025","McLaren",24,7,16,6,6,410,"3rd"],["2026","McLaren",23,0,5,0,0,200,"7th"],["Total","",93,9,31,6,9,999,""]],
+    before:"Before F1 he won three titles in three years: Formula Renault Eurocup in 2019, Formula 3 in 2020 and Formula 2 in 2021."
+  },
+  hadjar: {
+    name:"Isack Hadjar",
+    last:"Hadjar",
+    team:"redbull",
+    badge:"",
+    facts:[["Race number","6"],["Born","28 September 2004, Paris"],["Nationality","French"],["Team","Red Bull, contract to 2027"],["First race","Australia 2025"]],
+    numbers:[["44","starts"],["3rd","best finish"],["4","podiums"],["1","pole position"],["0","fastest laps"],["181","points"]],
+    held:[
+      {"t":"First podium","m":"3rd","d":"Netherlands 2025, in his 15th race"},
+      {"t":"First pole position","m":"P1","d":"Abu Dhabi 2026"},
+      {"t":"Podiums in 2026","m":"3","d":"Monaco, Azerbaijan and São Paulo"}],
+    noRecords:true,
+    season:2026,
+    seasonNote:"3 podiums. Entered 20 races, scored 130 points and finished 8th in the championship.",
+    results:[["Australia","Out"],["China",8],["Japan",12],["Miami","Out"],["Canada",5],["Monaco",3],["Barcelona",6],["Austria",6],["Britain",5],["Belgium",6],["Hungary",6],["Azerbaijan",3],["Bahrain",5],["Singapore",10],["USA",6],["Mexico",9],["São Paulo",3],["Las Vegas",15],["Qatar",8],["Abu Dhabi",8,"pole"]],
+    career:[["2025","Racing Bulls",24,0,1,0,0,51,"12th"],["2026","Red Bull",20,0,3,1,0,130,"8th"],["Total","",44,0,4,1,0,181,""]],
+    before:"Before F1 he was Formula 2 runner-up in 2024."
+  },
+  lawson: {
+    name:"Liam Lawson",
+    last:"Lawson",
+    team:"rb",
+    badge:"",
+    facts:[["Race number","30"],["Born","11 February 2002, Hastings"],["Nationality","New Zealander"],["Team","Racing Bulls, contract to 2027"],["First race","Netherlands 2023"]],
+    numbers:[["58","starts"],["5th","best finish"],["0","podiums"],["0","pole positions"],["1","fastest lap"],["135","points"]],
+    held:[
+      {"t":"Best finish","m":"5th","d":"Azerbaijan 2025 and Monaco 2026. The first was New Zealand's first top five since 1976"},
+      {"t":"First points","m":"9th","d":"Singapore 2023, in his third race"},
+      {"t":"Best season","m":"9th","d":"2026, with 91 points"}],
+    noRecords:true,
+    season:2026,
+    seasonNote:"Best result 5th. Entered 23 races, scored 91 points and finished 9th in the championship.",
+    results:[["Australia",13],["China",7],["Japan",9],["Miami","Out"],["Canada",7],["Monaco",5],["Barcelona",8],["Austria",9],["Britain",6],["Belgium",12],["Hungary",8],["Netherlands",7],["Italy",14],["Spain",6],["Azerbaijan",12],["Bahrain",7],["Singapore",7],["USA",9],["Mexico",7],["São Paulo",7],["Las Vegas",14],["Qatar",9],["Abu Dhabi",13]],
+    career:[["2023","AlphaTauri",5,0,0,0,0,2,"20th"],["2024","Racing Bulls",6,0,0,0,0,4,"21st"],["2025","Red Bull, Racing Bulls",24,0,0,0,0,38,"14th"],["2026","Racing Bulls, Red Bull",23,0,0,0,1,91,"9th"],["Total","",58,0,0,0,1,135,""]],
+    before:"He also raced for Red Bull in the 2026 Dutch, Italian and Spanish Grands Prix. Before F1 he was runner-up in DTM in 2021 and in Super Formula in 2023."
+  },
+  gasly: {
+    name:"Pierre Gasly",
+    last:"Gasly",
+    team:"alpine",
+    badge:"",
+    facts:[["Race number","10"],["Born","7 February 1996, Rouen"],["Nationality","French"],["Team","Alpine, contract to 2028"],["First race","Malaysia 2017"]],
+    numbers:[["200","starts"],["1","win"],["5","podiums"],["1","pole position"],["3","fastest laps"],["512","points"]],
+    held:[
+      {"t":"First French winner since 1996","m":"1st","d":"Italy 2020, with AlphaTauri"},
+      {"t":"First pole position","m":"P1","d":"Italy 2026, in his 191st race. Only Sergio Pérez waited longer"},
+      {"t":"Podiums","m":"5","d":"2019 to 2024"}],
+    noRecords:true,
+    season:2026,
+    seasonNote:"Best result 5th. Entered 23 races, scored 54 points and finished 10th in the championship.",
+    results:[["Australia",10],["China",6],["Japan",7],["Miami","Out"],["Canada",8],["Monaco",7],["Barcelona",7],["Austria",13],["Britain",10],["Belgium",11],["Hungary",12],["Netherlands",10],["Italy",7,"pole"],["Spain",12],["Azerbaijan","Out"],["Bahrain",16],["Singapore",11],["USA",10],["Mexico",17],["São Paulo",14],["Las Vegas",5],["Qatar",14],["Abu Dhabi",9]],
+    career:[["2017","Toro Rosso",5,0,0,0,0,0,"21st"],["2018","Toro Rosso",21,0,0,0,0,29,"15th"],["2019","Red Bull, Toro Rosso",21,0,1,0,2,95,"7th"],["2020","AlphaTauri",17,1,1,0,0,75,"10th"],["2021","AlphaTauri",22,0,1,0,1,110,"9th"],["2022","AlphaTauri",22,0,0,0,0,23,"14th"],["2023","Alpine",22,0,1,0,0,62,"11th"],["2024","Alpine",24,0,1,0,0,42,"10th"],["2025","Alpine",24,0,0,0,0,22,"18th"],["2026","Alpine",23,0,0,1,0,54,"10th"],["Total","",201,1,5,1,3,512,""]],
+    before:"Before F1 he won the Formula Renault Eurocup in 2013 and GP2 in 2016."
+  },
+  lindblad: {
+    name:"Arvid Lindblad",
+    last:"Lindblad",
+    team:"rb",
+    badge:"",
+    facts:[["Race number","41"],["Born","8 August 2007, Virginia Water"],["Nationality","British"],["Team","Racing Bulls, contract to 2027"],["First race","Australia 2026"]],
+    numbers:[["22","starts"],["6th","best finish"],["0","podiums"],["0","pole positions"],["0","fastest laps"],["38","points"]],
+    held:[
+      {"t":"Youngest British driver to race in F1","m":"18y 212d","d":"Australia 2026"},
+      {"t":"Points on his debut","m":"8th","d":"Australia 2026"},
+      {"t":"Best finish","m":"6th","d":"Monaco 2026"}],
+    noRecords:true,
+    season:2026,
+    seasonNote:"Best result 6th. Entered 23 races, scored 38 points and finished 11th in the championship.",
+    results:[["Australia",8],["China",12],["Japan",14],["Miami",14],["Canada","DNS"],["Monaco",6],["Barcelona",9],["Austria",10],["Britain",7],["Belgium",9],["Hungary",10],["Netherlands",12],["Italy",8],["Spain",9],["Azerbaijan",7],["Bahrain",10],["Singapore",15],["USA",12],["Mexico","Out"],["São Paulo",11],["Las Vegas","Out"],["Qatar","Out"],["Abu Dhabi","Out"]],
+    career:[["2026","Racing Bulls",23,0,0,0,0,38,"11th"],["Total","",23,0,0,0,0,38,""]],
+    before:"Before F1 he won the Formula Regional Oceania title in 2025."
+  },
+  colapinto: {
+    name:"Franco Colapinto",
+    last:"Colapinto",
+    team:"alpine",
+    badge:"",
+    facts:[["Race number","43"],["Born","27 May 2003, Pilar"],["Nationality","Argentine"],["Team","Alpine, contract to 2027"],["First race","Italy 2024"]],
+    numbers:[["49","starts"],["6th","best finish"],["0","podiums"],["0","pole positions"],["0","fastest laps"],["40","points"]],
+    held:[
+      {"t":"First Argentine to score since 1982","m":"8th","d":"Azerbaijan 2024, in his second race"},
+      {"t":"Best finish","m":"6th","d":"Canada and Las Vegas 2026"},
+      {"t":"Best season","m":"12th","d":"2026, with 35 points"}],
+    noRecords:true,
+    season:2026,
+    seasonNote:"Best result 6th. Entered 23 races, scored 35 points and finished 12th in the championship.",
+    results:[["Australia",14],["China",10],["Japan",16],["Miami",7],["Canada",6],["Monaco",14],["Barcelona",10],["Austria",15],["Britain",9],["Belgium",10],["Hungary",15],["Netherlands",14],["Italy",9],["Spain",7],["Azerbaijan","Out"],["Bahrain",13],["Singapore","Out"],["USA","Out"],["Mexico",15],["São Paulo",13],["Las Vegas",6],["Qatar",13],["Abu Dhabi",11]],
+    career:[["2024","Williams",9,0,0,0,0,5,"19th"],["2025","Alpine",18,0,0,0,0,0,"20th"],["2026","Alpine",23,0,0,0,0,35,"12th"],["Total","",50,0,0,0,0,40,""]],
+    before:"Before F1 he won the Spanish Formula 4 title in 2019."
+  },
+  bearman: {
+    name:"Oliver Bearman",
+    last:"Bearman",
+    team:"haas",
+    badge:"",
+    facts:[["Race number","87"],["Born","8 May 2005, England"],["Nationality","British"],["Team","Haas, contract to 2027"],["First race","Saudi Arabia 2024"]],
+    numbers:[["50","starts"],["4th","best finish"],["0","podiums"],["0","pole positions"],["0","fastest laps"],["72","points"]],
+    held:[
+      {"t":"Youngest driver to race for Ferrari","m":"18y 306d","d":"Saudi Arabia 2024. He finished seventh"},
+      {"t":"Points for two teams in his first two races","m":"2 of 2","d":"Ferrari, then Haas, in 2024. Nobody had done it before"},
+      {"t":"Equals Haas' best result","m":"4th","d":"Mexico City 2025"}],
+    noRecords:true,
+    season:2026,
+    seasonNote:"Best result 5th. Entered 23 races, scored 24 points and finished 13th in the championship.",
+    results:[["Australia",7],["China",5],["Japan","Out"],["Miami",11],["Canada",10],["Monaco","Out"],["Barcelona","Out"],["Austria",14],["Britain",12],["Belgium",14],["Hungary",19],["Netherlands","Out"],["Italy",15],["Spain",16],["Azerbaijan",9],["Bahrain",14],["Singapore",12],["USA","Out"],["Mexico","Out"],["São Paulo",17],["Las Vegas",13],["Qatar",11],["Abu Dhabi",10]],
+    career:[["2024","Ferrari, Haas",3,0,0,0,0,7,"18th"],["2025","Haas",24,0,0,0,0,41,"13th"],["2026","Haas",23,0,0,0,0,24,"13th"],["Total","",50,0,0,0,0,72,""]],
+    before:"Before F1 he won the Italian and ADAC Formula 4 titles in the same year, 2021."
+  },
+  bortoleto: {
+    name:"Gabriel Bortoleto",
+    last:"Bortoleto",
+    team:"audi",
+    badge:"",
+    facts:[["Race number","5"],["Born","14 October 2004, Osasco"],["Nationality","Brazilian"],["Team","Audi, confirmed for 2027"],["First race","Australia 2025"]],
+    numbers:[["46","starts"],["6th","best finish"],["0","podiums"],["0","pole positions"],["0","fastest laps"],["34","points"]],
+    held:[
+      {"t":"Biggest grid penalty for one race","m":"80 places","d":"United States 2026. Jenson Button's 70 was the old record.","top":true}],
+    season:2026,
+    seasonNote:"Best result 8th. Entered 23 races, scored 15 points and finished 14th in the championship.",
+    results:[["Australia",9],["China","DNS"],["Japan",13],["Miami",12],["Canada",13],["Monaco",11],["Barcelona",11],["Austria",11],["Britain",8],["Belgium",8],["Hungary",11],["Netherlands",13],["Italy",11],["Spain",13],["Azerbaijan",15],["Bahrain",18],["Singapore","Out"],["USA",13],["Mexico",8],["São Paulo",16],["Las Vegas",12],["Qatar",10],["Abu Dhabi","Out"]],
+    career:[["2025","Sauber",24,0,0,0,0,19,"19th"],["2026","Audi",23,0,0,0,0,15,"14th"],["Total","",47,0,0,0,0,34,""]],
+    before:"Before F1 he won Formula 3 in 2023 and Formula 2 in 2024."
+  },
+  hulkenberg: {
+    name:"Nico Hülkenberg",
+    last:"Hülkenberg",
+    team:"audi",
+    badge:"",
+    facts:[["Race number","27"],["Born","19 August 1987, Emmerich am Rhein"],["Nationality","German"],["Team","Audi, confirmed for 2027"],["First race","Bahrain 2010"]],
+    numbers:[["272","starts"],["3rd","best finish"],["1","podium"],["1","pole position"],["2","fastest laps"],["636","points"]],
+    held:[
+      {"t":"Longest wait for a first podium","m":"239 starts","d":"He finished third at the 2025 British Grand Prix, from 19th on the grid.","top":true},
+      {"t":"Most starts without a win","m":"272","d":"2010 to 2026"},
+      {"t":"Most points without a win","m":"636","d":"Career total"}],
+    season:2026,
+    seasonNote:"Best result 8th. Entered 23 races, scored 14 points and finished 15th in the championship.",
+    results:[["Australia","DNS"],["China",11],["Japan",11],["Miami","Out"],["Canada",12],["Monaco",13],["Barcelona","Out"],["Austria",12],["Britain","Out"],["Belgium",13],["Hungary",9],["Netherlands",8],["Italy",12],["Spain",10],["Azerbaijan",11],["Bahrain",11],["Singapore",8],["USA",11],["Mexico",14],["São Paulo",10],["Las Vegas",11],["Qatar",12],["Abu Dhabi",12]],
+    career:[["2010","Williams",19,0,0,1,0,22,"14th"],["2012","Force India",20,0,0,0,1,63,"11th"],["2013","Sauber",19,0,0,0,0,51,"10th"],["2014","Force India",19,0,0,0,0,96,"9th"],["2015","Force India",19,0,0,0,0,58,"10th"],["2016","Force India",21,0,0,0,1,72,"9th"],["2017","Renault",20,0,0,0,0,43,"10th"],["2018","Renault",21,0,0,0,0,69,"7th"],["2019","Renault",21,0,0,0,0,37,"14th"],["2020","Racing Point",3,0,0,0,0,10,"15th"],["2022","Aston Martin",2,0,0,0,0,0,"22nd"],["2023","Haas",22,0,0,0,0,9,"16th"],["2024","Haas",24,0,0,0,0,41,"11th"],["2025","Sauber",24,0,1,0,0,51,"11th"],["2026","Audi",23,0,0,0,0,14,"15th"],["Total","",277,0,1,1,2,636,""]],
+    before:"He won the Le Mans 24 Hours in 2015. Before F1 he won the Formula 3 Euro Series in 2008 and GP2 in 2009."
+  },
+  sainz: {
+    name:"Carlos Sainz",
+    last:"Sainz",
+    team:"williams",
+    badge:"",
+    facts:[["Race number","55"],["Born","1 September 1994, Madrid"],["Nationality","Spanish"],["Team","Williams, confirmed for 2027"],["First race","Australia 2015"]],
+    numbers:[["252","starts"],["4","wins"],["29","podiums"],["6","pole positions"],["4","fastest laps"],["1,347.5","points"]],
+    held:[
+      {"t":"Ended Red Bull's 2023 winning run","m":"1st","d":"Singapore 2023, with Ferrari. The only race Red Bull lost that year"},
+      {"t":"Level with Alonso on sixth places","m":"26","d":"One short of Felipe Massa's record 27"},
+      {"t":"First win and first pole together","m":"P1","d":"Great Britain 2022, in his 150th start"}],
+    noRecords:true,
+    season:2026,
+    seasonNote:"Best result 8th. Entered 23 races, scored 11 points and finished 16th in the championship.",
+    results:[["Australia",15],["China",9],["Japan",15],["Miami",9],["Canada",9],["Monaco","Out"],["Barcelona",12],["Austria","Out"],["Britain",17],["Belgium",16],["Hungary",18],["Netherlands",16],["Italy",13],["Spain","Out"],["Azerbaijan",10],["Bahrain",17],["Singapore",14],["USA",18],["Mexico",12],["São Paulo",19],["Las Vegas",8],["Qatar",15],["Abu Dhabi",14]],
+    career:[["2015","Toro Rosso",19,0,0,0,0,18,"15th"],["2016","Toro Rosso",21,0,0,0,0,46,"12th"],["2017","Toro Rosso, Renault",20,0,0,0,0,54,"9th"],["2018","Renault",21,0,0,0,0,53,"10th"],["2019","McLaren",21,0,1,0,0,96,"6th"],["2020","McLaren",17,0,1,0,1,105,"6th"],["2021","Ferrari",22,0,4,0,0,164.5,"5th"],["2022","Ferrari",22,1,9,3,2,246,"5th"],["2023","Ferrari",22,1,3,2,0,200,"7th"],["2024","Ferrari",23,2,9,1,1,290,"5th"],["2025","Williams",24,0,2,0,0,64,"9th"],["2026","Williams",23,0,0,0,0,11,"16th"],["Total","",255,4,29,6,4,1347.5,""]],
+    before:"Before F1 he won Formula Renault 3.5 in 2014."
+  },
+  ocon: {
+    name:"Esteban Ocon",
+    last:"Ocon",
+    team:"haas",
+    badge:"",
+    facts:[["Race number","31"],["Born","17 September 1996, Évreux"],["Nationality","French"],["Team","Haas until October 2026"],["First race","Belgium 2016"]],
+    numbers:[["198","starts"],["1","win"],["4","podiums"],["0","pole positions"],["1","fastest lap"],["490","points"]],
+    held:[
+      {"t":"Most race finishes in a row from a debut","m":"27","d":"Belgium 2016 to Mexico 2017.","top":true},
+      {"t":"Most starts without a pole","m":"198","d":"2016 to 2026"},
+      {"t":"Most penalties in one race","m":"5","d":"Austria 2023"}],
+    season:2026,
+    seasonNote:"Best result 8th. Entered 18 races, scored 7 points and finished 17th in the championship.",
+    results:[["Australia",11],["China",14],["Japan",10],["Miami",13],["Canada",14],["Monaco",9],["Barcelona",13],["Austria",16],["Britain",13],["Belgium",17],["Hungary",16],["Netherlands","Out"],["Italy",16],["Spain",11],["Azerbaijan",8],["Bahrain",15],["Singapore",13],["USA",14]],
+    career:[["2016","Manor Marussia",9,0,0,0,0,0,"23rd"],["2017","Force India",20,0,0,0,0,87,"8th"],["2018","Force India",21,0,0,0,0,49,"12th"],["2020","Renault",17,0,1,0,0,62,"12th"],["2021","Alpine",22,1,1,0,0,74,"11th"],["2022","Alpine",22,0,0,0,0,92,"8th"],["2023","Alpine",22,0,1,0,0,58,"12th"],["2024","Alpine",23,0,1,0,1,23,"14th"],["2025","Haas",24,0,0,0,0,38,"15th"],["2026","Haas",18,0,0,0,0,7,"17th"],["Total","",198,1,4,0,1,490,""]],
+    before:"Haas replaced him during the Mexico City weekend in October 2026. Ryo Hirakawa drove that race, then Rafael Câmara took the seat. Before F1 Ocon won European Formula 3 in 2014 and GP3 in 2015."
+  },
+  alonso: {
+    name:"Fernando Alonso",
+    last:"Alonso",
+    team:"aston",
+    badge:"Two-time World Champion",
+    facts:[["Race number","14"],["Born","29 July 1981, Oviedo"],["Nationality","Spanish"],["Team","Aston Martin, confirmed for 2027"],["First race","Australia 2001"]],
+    numbers:[["32","wins"],["106","podiums"],["22","pole positions"],["26","fastest laps"],["2,400","points"],["2","world titles"]],
+    held:[
+      {"t":"Most starts","m":"448","d":"2001 to 2026. Lewis Hamilton is next on 403.","top":true},
+      {"t":"Longest career","m":"25y 277d","d":"First to latest start, 2001 to 2026"},
+      {"t":"Most seasons raced","m":"23","d":"2001 to 2026"},
+      {"t":"Most seasons with points","m":"22","d":"Career total"},
+      {"t":"Most racing laps","m":"24,168","d":"Career total"},
+      {"t":"Longest distance raced","m":"121,144 km","d":"Career total"},
+      {"t":"Longest span between first and last podium","m":"20y 228d","d":"2003 to 2023"},
+      {"t":"Longest span between first and last points","m":"23y 209d","d":"2003 to 2026"}],
+    season:2026,
+    seasonNote:"Best result 8th. Entered 23 races, scored 7 points and finished 18th in the championship.",
+    results:[["Australia","Out"],["China","Out"],["Japan",18],["Miami",15],["Canada","Out"],["Monaco",10],["Barcelona","Out"],["Austria",18],["Britain",18],["Belgium",19],["Hungary",14],["Netherlands",9],["Italy","Out"],["Spain",17],["Azerbaijan","Out"],["Bahrain",8],["Singapore",16],["USA",16],["Mexico","Out"],["São Paulo",12],["Las Vegas","Out"],["Qatar","Out"],["Abu Dhabi",16]],
+    career:[["2001","Minardi",17,0,0,0,0,0,"–"],["2003","Renault",16,1,4,2,1,55,"6th"],["2004","Renault",18,0,4,1,0,59,"4th"],["2005","Renault",19,7,15,6,2,133,"1st"],["2006","Renault",18,7,14,6,5,134,"1st"],["2007","McLaren",17,4,12,2,3,109,"3rd"],["2008","Renault",18,2,3,0,0,61,"5th"],["2009","Renault",17,0,1,1,2,26,"9th"],["2010","Ferrari",19,5,10,2,5,252,"2nd"],["2011","Ferrari",19,1,10,0,1,257,"4th"],["2012","Ferrari",20,3,13,2,0,278,"2nd"],["2013","Ferrari",19,2,9,0,2,242,"2nd"],["2014","Ferrari",19,0,2,0,0,161,"6th"],["2015","McLaren",18,0,0,0,0,11,"17th"],["2016","McLaren",20,0,0,0,1,54,"10th"],["2017","McLaren",19,0,0,0,1,17,"15th"],["2018","McLaren",21,0,0,0,0,50,"11th"],["2021","Alpine",22,0,1,0,0,81,"10th"],["2022","Alpine",22,0,0,0,0,81,"9th"],["2023","Aston Martin",22,0,8,0,1,206,"4th"],["2024","Aston Martin",24,0,0,0,2,70,"9th"],["2025","Aston Martin",24,0,0,0,0,56,"10th"],["2026","Aston Martin",23,0,0,0,0,7,"18th"],["Total","",451,32,106,22,26,2400,""]],
+    before:"Champion in 2005 and 2006. Away from F1 he won the Le Mans 24 Hours in 2018 and 2019 and the World Endurance title in 2018-19."
+  },
+  albon: {
+    name:"Alexander Albon",
+    last:"Albon",
+    team:"williams",
+    badge:"",
+    facts:[["Race number","23"],["Born","23 March 1996, London"],["Nationality","Thai"],["Team","Williams, contract to 2027"],["First race","Australia 2019"]],
+    numbers:[["149","starts"],["3rd","best finish"],["2","podiums"],["0","pole positions"],["1","fastest lap"],["318","points"]],
+    held:[
+      {"t":"First Thai driver on an F1 podium","m":"3rd","d":"Tuscany 2020, with Red Bull"},
+      {"t":"Podiums","m":"2","d":"Tuscany and Bahrain 2020"},
+      {"t":"Best season","m":"7th","d":"2020"}],
+    noRecords:true,
+    season:2026,
+    seasonNote:"Best result 8th. Entered 23 races, scored 5 points and finished 19th in the championship.",
+    results:[["Australia",12],["China","DNS"],["Japan",20],["Miami",10],["Canada","Out"],["Monaco",8],["Barcelona","Out"],["Austria",17],["Britain","Out"],["Belgium",15],["Hungary",17],["Netherlands","Out"],["Italy",17],["Spain",15],["Azerbaijan","Out"],["Bahrain","Out"],["Singapore","Out"],["USA",17],["Mexico",11],["São Paulo",15],["Las Vegas","DNS"],["Qatar",17],["Abu Dhabi",17]],
+    career:[["2019","Toro Rosso, Red Bull",21,0,0,0,0,92,"8th"],["2020","Red Bull",17,0,2,0,0,105,"7th"],["2022","Williams",21,0,0,0,0,4,"19th"],["2023","Williams",22,0,0,0,0,27,"13th"],["2024","Williams",24,0,0,0,0,12,"16th"],["2025","Williams",24,0,0,0,1,73,"8th"],["2026","Williams",23,0,0,0,0,5,"19th"],["Total","",152,0,2,0,1,318,""]],
+    before:"Before F1 he was GP3 runner-up in 2016 and third in Formula 2 in 2018."
+  },
+  stroll: {
+    name:"Lance Stroll",
+    last:"Stroll",
+    team:"aston",
+    badge:"",
+    facts:[["Race number","18"],["Born","29 October 1998, Montreal"],["Nationality","Canadian"],["Team","Aston Martin, confirmed for 2027"],["First race","Australia 2017"]],
+    numbers:[["212","starts"],["3rd","best finish"],["3","podiums"],["1","pole position"],["0","fastest laps"],["325","points"]],
+    held:[
+      {"t":"Most starts without a fastest lap","m":"212","d":"2017 to 2026.","top":true},
+      {"t":"Most retirements in a season","m":"14","d":"2026. Level with Andrea de Cesaris and Rubens Barrichello"}],
+    season:2026,
+    seasonNote:"Best result 12th. Entered 23 races, scored 0 points and finished 22nd in the championship.",
+    results:[["Australia","Out"],["China","Out"],["Japan","Out"],["Miami",17],["Canada",15],["Monaco","Out"],["Barcelona","Out"],["Austria","Out"],["Britain",19],["Belgium","Out"],["Hungary",13],["Netherlands","Out"],["Italy","Out"],["Spain","Out"],["Azerbaijan","Out"],["Bahrain",12],["Singapore","Out"],["USA",15],["Mexico","Out"],["São Paulo","Out"],["Las Vegas",17],["Qatar","Out"],["Abu Dhabi",18]],
+    career:[["2017","Williams",20,0,1,0,0,40,"12th"],["2018","Williams",21,0,0,0,0,6,"18th"],["2019","Racing Point",21,0,0,0,0,21,"15th"],["2020","Racing Point",16,0,2,1,0,75,"11th"],["2021","Aston Martin",22,0,0,0,0,34,"13th"],["2022","Aston Martin",22,0,0,0,0,18,"15th"],["2023","Aston Martin",22,0,0,0,0,74,"10th"],["2024","Aston Martin",24,0,0,0,0,24,"13th"],["2025","Aston Martin",23,0,0,0,0,33,"16th"],["2026","Aston Martin",23,0,0,0,0,0,"22nd"],["Total","",214,0,3,1,0,325,""]],
+    before:"Before F1 he won Italian Formula 4 in 2014 and European Formula 3 in 2016."
+  },
+  bottas: {
+    name:"Valtteri Bottas",
+    last:"Bottas",
+    team:"cadillac",
+    badge:"",
+    facts:[["Race number","77"],["Born","28 August 1989, Nastola"],["Nationality","Finnish"],["Team","Cadillac, contract to 2027"],["First race","Australia 2013"]],
+    numbers:[["268","starts"],["10","wins"],["67","podiums"],["20","pole positions"],["19","fastest laps"],["1,797","points"]],
+    held:[
+      {"t":"Most Q3 appearances in a row","m":"103","d":"He reached the final part of qualifying 103 races running.","top":true}],
+    season:2026,
+    seasonNote:"Best result 13th. Entered 23 races, scored 0 points and finished 23rd in the championship.",
+    results:[["Australia","Out"],["China",13],["Japan",19],["Miami",18],["Canada",16],["Monaco","Out"],["Barcelona","Out"],["Austria","Out"],["Britain",16],["Belgium",18],["Hungary","Out"],["Netherlands","Out"],["Italy",19],["Spain",18],["Azerbaijan","Out"],["Bahrain","Out"],["Singapore",19],["USA","Out"],["Mexico","Out"],["São Paulo","DNS"],["Las Vegas",18],["Qatar",19],["Abu Dhabi","Out"]],
+    career:[["2013","Williams",19,0,0,0,0,4,"17th"],["2014","Williams",19,0,6,0,1,186,"4th"],["2015","Williams",19,0,2,0,0,136,"5th"],["2016","Williams",21,0,1,0,0,85,"8th"],["2017","Mercedes",20,3,13,4,2,305,"3rd"],["2018","Mercedes",21,0,8,2,7,247,"5th"],["2019","Mercedes",21,4,15,5,3,326,"2nd"],["2020","Mercedes",17,2,11,5,2,223,"2nd"],["2021","Mercedes",22,1,11,4,4,226,"3rd"],["2022","Alfa Romeo",22,0,0,0,0,49,"10th"],["2023","Alfa Romeo",22,0,0,0,0,10,"15th"],["2024","Sauber",24,0,0,0,0,0,"22nd"],["2026","Cadillac",23,0,0,0,0,0,"23rd"],["Total","",270,10,67,20,19,1797,""]],
+    before:"Before F1 he won GP3 in 2011."
+  },
+  perez: {
+    name:"Sergio Pérez",
+    last:"Pérez",
+    team:"cadillac",
+    badge:"",
+    facts:[["Race number","11"],["Born","26 January 1990, Guadalajara"],["Nationality","Mexican"],["Team","Cadillac, contract to 2029"],["First race","Australia 2011"]],
+    numbers:[["304","starts"],["6","wins"],["39","podiums"],["3","pole positions"],["12","fastest laps"],["1,638","points"]],
+    held:[
+      {"t":"Longest wait for a first win","m":"190 starts","d":"He won the 2020 Sakhir Grand Prix after dropping to last on the first lap.","top":true},
+      {"t":"Longest wait for a first pole","m":"215 starts","d":"Saudi Arabia 2022"},
+      {"t":"Most pit stops in one race","m":"7","d":"Bahrain 2026. Level with four others"}],
+    season:2026,
+    seasonNote:"Best result 14th. Entered 23 races, scored 0 points and finished 24th in the championship.",
+    results:[["Australia",16],["China",15],["Japan",17],["Miami",16],["Canada","Out"],["Monaco",15],["Barcelona",14],["Austria","Out"],["Britain",14],["Belgium","Out"],["Hungary","Out"],["Netherlands",15],["Italy",18],["Spain","Out"],["Azerbaijan",14],["Bahrain",19],["Singapore",17],["USA",19],["Mexico",16],["São Paulo",18],["Las Vegas","Out"],["Qatar",18],["Abu Dhabi",19]],
+    career:[["2011","Sauber",18,0,0,0,0,14,"16th"],["2012","Sauber",20,0,3,0,1,66,"10th"],["2013","McLaren",19,0,0,0,1,49,"11th"],["2014","Force India",19,0,1,0,1,59,"10th"],["2015","Force India",19,0,1,0,0,78,"9th"],["2016","Force India",21,0,2,0,0,101,"7th"],["2017","Force India",20,0,0,0,1,100,"7th"],["2018","Force India",21,0,1,0,0,62,"8th"],["2019","Racing Point",21,0,0,0,0,52,"10th"],["2020","Racing Point",15,1,2,0,0,125,"4th"],["2021","Red Bull",22,1,5,0,2,190,"4th"],["2022","Red Bull",22,2,11,1,3,305,"3rd"],["2023","Red Bull",22,2,9,2,2,285,"2nd"],["2024","Red Bull",24,0,4,0,1,152,"8th"],["2026","Cadillac",23,0,0,0,0,0,"24th"],["Total","",306,6,39,3,12,1638,""]],
+    before:"Before F1 he was GP2 runner-up in 2010."
+  },
+  camara: {
+    name:"Rafael Câmara",
+    last:"Câmara",
+    team:"haas",
+    badge:"",
+    facts:[["Race number","51"],["Born","5 May 2005, Recife"],["Nationality","Brazilian"],["Team","Haas, contract to 2028"],["First race","São Paulo 2026"]],
+    numbers:[["4","starts"],["15th","best finish"],["0","podiums"],["0","pole positions"],["0","fastest laps"],["0","points"]],
+    held:[
+      {"t":"First race, on home soil","m":"São Paulo","d":"November 2026, in the Haas that Esteban Ocon had driven","top":true},
+      {"t":"Best starting place","m":"11th","d":"São Paulo 2026, on his debut"},
+      {"t":"Best finish","m":"15th","d":"Abu Dhabi 2026"}],
+    noRecords:true,
+    season:2026,
+    seasonNote:"Best result 15th. Entered the last 4 races, scored 0 points and finished 25th in the championship.",
+    results:[["São Paulo",20],["Las Vegas",16],["Qatar",16],["Abu Dhabi",15]],
+    career:[["2026","Haas",4,0,0,0,0,0,"25th"],["Total","",4,0,0,0,0,0,""]],
+    before:"He took over Esteban Ocon's seat for the last four races of 2026 and keeps it for 2027. Before F1 he won the Formula Regional European title in 2024 and Formula 3 in 2025."
+  }
+};
+
 /* ============================ RENDER ============================ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
@@ -1157,7 +1641,9 @@ function renderControls(){
 function renderGrid(){
   const list = RECORDS.filter(r=>r.scope===state.scope && teamMatch(r));
   if (!list.length){ $("#grid").innerHTML = `<div class="empty">No records for this team in this window. Try another team or tab.</div>`; return; }
-  $("#grid").innerHTML = list.map(r=>{
+  $("#grid").innerHTML = list.map(recCard).join("");
+}
+function recCard(r){
     const t1 = TEAMS[r.teams[0]].c, t2 = TEAMS[r.teams[1]||r.teams[0]].c;
     const w = Math.max(0, Math.min(100, r.tgt ? r.now/r.tgt*100 : 0));
     const teamNames = r.teams.map(t=>TEAMS[t].name).join(" / ");
@@ -1169,7 +1655,6 @@ function renderGrid(){
       <p class="need"><b>Needs</b>${esc(r.need)}</p>
       <p class="why">${esc(r.why)}</p>
     </article>`;
-  }).join("");
 }
 window.addEventListener("hashchange", ()=>location.reload());
 function save(){ if (PREVIEW) return; try{ localStorage.setItem("rw-state", JSON.stringify(state)); }catch(e){} }
@@ -1232,14 +1717,18 @@ $("#runin-box").innerHTML = RACES.map(r=>`<article class="race${r.next?" next":"
 $("#fallen-box").innerHTML = FALLEN.map(f=>`<div><em>${esc(f.when)}</em><b>${esc(f.t)}</b><span>${esc(f.d)}</span></div>`).join("");
 
 /* standings */
-const row = (r,i)=>`<tr><td>${i+1}</td><td><span class="sw" style="--c:${TEAMS[r[1]].c}"></span>${esc(r[0])}</td><td>${r[2]}</td></tr>`;
+const profileOf = n => Object.keys(PROFILES).find(k=>PROFILES[k].name===n);
+const row = (r,i)=>`<tr><td>${i+1}</td><td><span class="sw" style="--c:${TEAMS[r[1]].c}"></span>${profileOf(r[0])?`<a href="#drivers-${profileOf(r[0])}">${esc(r[0])}</a>`:esc(r[0])}</td><td>${r[2]}</td></tr>`;
 $("#t-drivers tbody").innerHTML = DRIVERS.map(row).join("");
 $("#t-teams tbody").innerHTML = CONSTRUCTORS.map(row).join("");
 
 /* ===== view switch + record history calendar ===== */
 const VIEW_HISTORY = location.hash === "#history";
 document.body.classList.toggle("view-history", VIEW_HISTORY);
-$("#nav-live").setAttribute("aria-current", VIEW_HISTORY ? "false" : "page");
+const VIEW_DRIVERS = /^#drivers(-|$)/.test(location.hash);
+document.body.classList.toggle("view-drivers", VIEW_DRIVERS);
+$("#nav-drivers").setAttribute("aria-current", VIEW_DRIVERS ? "page" : "false");
+$("#nav-live").setAttribute("aria-current", VIEW_HISTORY || VIEW_DRIVERS ? "false" : "page");
 $("#nav-history").setAttribute("aria-current", VIEW_HISTORY ? "page" : "false");
 if (VIEW_HISTORY) document.title = "Record History · F1 Record Watch";
 (function(){
@@ -1293,6 +1782,33 @@ if (VIEW_HISTORY) document.title = "Record History · F1 Record Watch";
     draw();
   });
   draw();
+})();
+
+/* ===== driver page ===== */
+if (VIEW_DRIVERS) (function(){
+  const key = location.hash.slice(9), D = PROFILES[key] || PROFILES[Object.keys(PROFILES)[0]], T = TEAMS[D.team], box = $("#driver");
+  document.title = D.name + " · F1 Record Watch";
+  box.style.setProperty("--tc", T.c); box.style.setProperty("--tc-ink", T.ink);
+  const keys = Object.keys(PROFILES), at = keys.findIndex(k=>PROFILES[k]===D), side = n => { const k = keys[(at+n+keys.length)%keys.length]; return `<a href="#drivers-${k}">${n<0?"← ":""}${esc(PROFILES[k].name)}${n>0?" →":""}</a>`; };
+  const has = v => D.results.some(r=>r[1]===v), key2 = (has("Out")?" Out: retired.":"")+(has("DNS")?" DNS: did not start.":"");
+  const [first, ...rest] = D.name.split(" "), next = RECORDS.filter(r=>r.who.includes(D.last));
+  const fin = r => r===1?"win":r<=3?"pod":typeof r==="string"?"out":"";
+  box.innerHTML = `
+  <nav class="wrap pick" aria-label="Choose a driver">${keys.map((k,i)=>`<a href="#drivers-${k}" style="--c:${TEAMS[PROFILES[k].team].c}"${i===at?' aria-current="page"':""}>${esc(PROFILES[k].name)}</a>`).join("")}</nav>
+  <section class="wrap drv-hero">
+    <div><h1>${esc(first)}<br><em>${esc(rest.join(" "))}</em></h1>${D.badge?`<span class="crown">${esc(D.badge)}</span>`:""}
+      <dl class="facts">${D.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
+  </section>
+  <div class="wrap"><div class="nums">${D.numbers.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div></div>
+  <section class="block"><div class="wrap"><div class="sec-head"><div><h2>${D.noRecords?"Milestones so far":"Records he holds"}</h2><p class="sec-note">${D.noRecords?"No all-time F1 records yet. These are his landmarks.":"All-time Formula 1 records, including shared ones."}</p></div></div>
+    <ul class="held">${D.held.map(h=>`<li${h.top?' class="top"':""}><b>${esc(h.t)}<small>${esc(h.d)}</small></b><span>${esc(h.m)}</span></li>`).join("")}</ul></div></section>
+  ${next.length?`<section class="block"><div class="wrap"><div class="sec-head"><div><h2>Next in his sights</h2></div></div><div class="grid${next.length===1?" one":""}">${next.map(recCard).join("")}</div></div></section>`:""}
+  <section class="block"><div class="wrap"><div class="sec-head"><div><h2>His ${D.season} season</h2><p class="sec-note">${esc(D.seasonNote+key2)}</p></div></div>
+    <ol class="season">${D.results.map(([g,p,q])=>`<li class="${fin(p)}"><b>${typeof p==="string"?p:"P"+p}</b>${esc(g)}${q?"<i>Pole</i>":""}</li>`).join("")}</ol></div></section>
+  <section class="block"><div class="wrap"><div class="sec-head"><div><h2>Career in F1</h2><p class="sec-note">Points include Sprints. Wins, podiums, poles and fastest laps are Grands Prix only.</p></div></div>
+    <div class="career"><table class="table"><thead><tr><th>Season</th><th>Entered</th><th>Wins</th><th>Podiums</th><th>Poles</th><th><abbr title="Fastest laps" style="text-decoration:none">F. laps</abbr></th><th>Points</th><th>Finish</th></tr></thead><tbody>${D.career.map(([y,t,...r])=>`<tr><td>${esc(y)}${t?`<small>${esc(t)}</small>`:""}</td>${r.map(c=>`<td>${esc(typeof c==="number"?c.toLocaleString("en-GB"):c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <p class="after">${esc(D.before)}</p><div class="step">${side(-1)}${side(1)}</div></div></section>`;
+  const nav = box.querySelector(".pick"), cur = nav.querySelector("[aria-current]"); nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - 16;
 })();
 
 /* countdown */
